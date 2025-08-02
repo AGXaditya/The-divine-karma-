@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Mukti:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    color: #ffd700;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-canvas {
+    border: 3px solid #ffd700;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+/* UI Overlay */
+#game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 10;
+    display: grid;
+    grid-template-areas: 
+        "chakra . karma"
+        "status . ."
+        "mantra . .";
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 300px 1fr 250px;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Chakra Panel */
+#chakra-panel {
+    grid-area: chakra;
+    background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+#chakra-panel h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    font-size: 1.2em;
+}
+
+.chakra-meter {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chakra-meter span {
+    min-width: 80px;
+    font-size: 0.9em;
+    color: #ffd700;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+.meter-bar {
+    flex: 1;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #ffd700;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b35, #f7931e, #ffd700);
+    border-radius: 9px;
+    transition: width 0.3s ease;
+    width: 0%;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Specific chakra colors */
+#muladhara .meter-fill { background: linear-gradient(90deg, #dc143c, #ff6b6b); }
+#svadhisthana .meter-fill { background: linear-gradient(90deg, #ff8c00, #ffa500); }
+#manipura .meter-fill { background: linear-gradient(90deg, #ffd700, #ffff00); }
+#anahata .meter-fill { background: linear-gradient(90deg, #32cd32, #90ee90); }
+#vishuddha .meter-fill { background: linear-gradient(90deg, #4169e1, #87ceeb); }
+#ajna .meter-fill { background: linear-gradient(90deg, #4b0082, #9370db); }
+#sahasrara .meter-fill { background: linear-gradient(90deg, #9400d3, #dda0dd); }
+
+/* Karma Panel */
+#karma-panel {
+    grid-area: karma;
+    background: linear-gradient(145deg, rgba(138, 43, 226, 0.1), rgba(75, 0, 130, 0.1));
+    border: 2px solid rgba(138, 43, 226, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    pointer-events: auto;
+}
+
+#karma-panel h3 {
+    margin-bottom: 15px;
+    color: #dda0dd;
+    text-shadow: 0 0 10px rgba(221, 160, 221, 0.5);
+}
+
+#karma-points {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+    margin-bottom: 10px;
+}
+
+#dharma-level {
+    color: #dda0dd;
+    font-size: 1.1em;
+}
+
+/* Status Panel */
+#status-panel {
+    grid-area: status;
+    background: linear-gradient(145deg, rgba(220, 20, 60, 0.1), rgba(255, 69, 0, 0.1));
+    border: 2px solid rgba(220, 20, 60, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+#health-bar, #energy-bar {
+    margin-bottom: 15px;
+}
+
+#health-bar span, #energy-bar span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #ffd700;
+}
+
+#health-fill {
+    background: linear-gradient(90deg, #dc143c, #ff6b6b) !important;
+    width: 100%;
+}
+
+#energy-fill {
+    background: linear-gradient(90deg, #4169e1, #87ceeb) !important;
+    width: 100%;
+}
+
+/* Mantra Panel */
+#mantra-panel {
+    grid-area: mantra;
+    background: linear-gradient(145deg, rgba(34, 139, 34, 0.1), rgba(0, 100, 0, 0.1));
+    border: 2px solid rgba(34, 139, 34, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+#mantra-panel h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #90ee90;
+    text-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+}
+
+#mantra-display {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #90ee90;
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 40px;
+    margin-bottom: 10px;
+    font-family: 'Mukti', serif;
+    color: #ffd700;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+#mantra-hint {
+    text-align: center;
+    font-size: 0.8em;
+    color: #90ee90;
+    opacity: 0.7;
+}
+
+/* Dialogue Box */
+#dialogue-box {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(26, 26, 46, 0.9));
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+    z-index: 20;
+    pointer-events: auto;
+}
+
+#dialogue-text {
+    color: #ffd700;
+    font-size: 1.1em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+#dialogue-choices {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.dialogue-choice {
+    background: linear-gradient(145deg, rgba(138, 43, 226, 0.3), rgba(75, 0, 130, 0.3));
+    border: 2px solid #dda0dd;
+    color: #ffd700;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+}
+
+.dialogue-choice:hover {
+    background: linear-gradient(145deg, rgba(138, 43, 226, 0.5), rgba(75, 0, 130, 0.5));
+    box-shadow: 0 0 15px rgba(221, 160, 221, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Game Menu */
+#game-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(26, 26, 46, 0.9));
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    z-index: 30;
+    pointer-events: auto;
+}
+
+#game-menu h2 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+    font-family: 'Mukti', serif;
+}
+
+#game-menu button {
+    display: block;
+    width: 250px;
+    margin: 15px auto;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    background: linear-gradient(145deg, rgba(138, 43, 226, 0.3), rgba(75, 0, 130, 0.3));
+    border: 2px solid #dda0dd;
+    color: #ffd700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#game-menu button:hover {
+    background: linear-gradient(145deg, rgba(138, 43, 226, 0.5), rgba(75, 0, 130, 0.5));
+    box-shadow: 0 0 20px rgba(221, 160, 221, 0.5);
+    transform: translateY(-3px);
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    pointer-events: auto;
+}
+
+.om-symbol {
+    font-size: 8em;
+    color: #ffd700;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    margin-bottom: 30px;
+    animation: pulse 2s infinite;
+    font-family: 'Mukti', serif;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.loading-text {
+    font-size: 1.5em;
+    color: #ffd700;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.loading-bar {
+    width: 300px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700);
+    border-radius: 8px;
+    animation: loading 2s infinite;
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.glow {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    #game-ui {
+        grid-template-columns: 250px 1fr 200px;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .chakra-meter span {
+        min-width: 60px;
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 768px) {
+    #game-ui {
+        grid-template-areas: 
+            "chakra karma"
+            "status status"
+            "mantra mantra";
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    #game-menu h2 {
+        font-size: 2em;
+    }
+    
+    #game-menu button {
+        width: 200px;
+        font-size: 1em;
+    }
+}
+
+/* Game-specific animations */
+.chakra-activation {
+    animation: chakraGlow 1s ease-in-out;
+}
+
+@keyframes chakraGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.5) drop-shadow(0 0 20px currentColor); }
+}
+
+.karma-change {
+    animation: karmaEffect 0.5s ease-out;
+}
+
+@keyframes karmaEffect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
