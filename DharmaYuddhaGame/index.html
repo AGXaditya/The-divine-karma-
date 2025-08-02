@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharma Yuddha - The Eternal Battle</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Game UI Overlay -->
+        <div id="game-ui">
+            <!-- Chakra Meters -->
+            <div id="chakra-panel">
+                <h3>चक्र (Chakras)</h3>
+                <div class="chakra-meter" id="muladhara">
+                    <span>मूलाधार</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+                <div class="chakra-meter" id="svadhisthana">
+                    <span>स्वाधिष्ठान</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+                <div class="chakra-meter" id="manipura">
+                    <span>मणिपुर</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+                <div class="chakra-meter" id="anahata">
+                    <span>अनाहत</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+                <div class="chakra-meter" id="vishuddha">
+                    <span>विशुद्ध</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+                <div class="chakra-meter" id="ajna">
+                    <span>आज्ञा</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+                <div class="chakra-meter" id="sahasrara">
+                    <span>सहस्रार</span>
+                    <div class="meter-bar"><div class="meter-fill"></div></div>
+                </div>
+            </div>
+            
+            <!-- Karma Display -->
+            <div id="karma-panel">
+                <h3>कर्म (Karma)</h3>
+                <div id="karma-points">0</div>
+                <div id="dharma-level">धर्म Level: 1</div>
+            </div>
+            
+            <!-- Health and Energy -->
+            <div id="status-panel">
+                <div id="health-bar">
+                    <span>प्राण (Prana)</span>
+                    <div class="meter-bar"><div class="meter-fill" id="health-fill"></div></div>
+                </div>
+                <div id="energy-bar">
+                    <span>शक्ति (Shakti)</span>
+                    <div class="meter-bar"><div class="meter-fill" id="energy-fill"></div></div>
+                </div>
+            </div>
+            
+            <!-- Mantra Input -->
+            <div id="mantra-panel">
+                <h3>मंत्र (Mantra)</h3>
+                <div id="mantra-display"></div>
+                <div id="mantra-hint">Press keys to chant mantras</div>
+            </div>
+        </div>
+        
+        <!-- Dialogue System -->
+        <div id="dialogue-box" class="hidden">
+            <div id="dialogue-text"></div>
+            <div id="dialogue-choices"></div>
+        </div>
+        
+        <!-- Game Menu -->
+        <div id="game-menu" class="hidden">
+            <h2>धर्म युद्ध</h2>
+            <button id="start-game">Start Journey</button>
+            <button id="continue-game">Continue</button>
+            <button id="settings">Settings</button>
+            <button id="credits">Credits</button>
+        </div>
+        
+        <!-- Loading Screen -->
+        <div id="loading-screen">
+            <div class="om-symbol">ॐ</div>
+            <div class="loading-text">Loading...</div>
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="src/ui.js"></script>
+    <script src="src/player.js"></script>
+    <script src="src/enemies.js"></script>
+    <script src="src/mantra.js"></script>
+    <script src="src/karma.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
